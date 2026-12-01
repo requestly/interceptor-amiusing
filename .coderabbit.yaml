@@ -1,0 +1,12 @@
+# Repo-level CodeRabbit config. Inherits the organisation defaults (requestly/coderabbit) and
+# only turns on approvals (RQ-9390 security flow).
+inheritance: true
+reviews:
+  # CodeRabbit requests changes while a blocking finding is open. It approves only when no
+  # blocking finding is open AND its required pre-merge checks pass; lower-severity findings
+  # can stay advisory without blocking approval.
+  # It applies to a PR only when this file is in the configuration source CodeRabbit reads for
+  # that PR: by default the PR's head branch, but the base branch's copy for fork PRs.
+  request_changes_workflow: true
+  # An author must not approve their own PR through `@coderabbitai approve`.
+  allow_author_approval: false
